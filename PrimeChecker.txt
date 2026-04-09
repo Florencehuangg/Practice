@@ -1,0 +1,67 @@
+#while loop will allow the program to be reran without closing and restarting
+#Tests of new code cannot be completed until you exit out of the loop by denying the call to repeat the program
+while True:
+    print("Welcome to Prime Number Checker - Developed by ECU software students.")
+    print("\n")
+    num = int(input("Enter an Integer between 0 and 5000. This program will check if the number is prime.  "))
+#def error is for handing numbers outside of range 
+    def error(num):
+        if num in range(0,5001):
+            print("")
+        else:
+            print("Invalid Number please restart program")
+            #exit function closes the program if the num is not valid
+            exit()
+#def prime is used to calculate if the number is prime
+    def prime(num):
+        factors = 0
+        flag = False
+        if num == 1:
+            print(num, "is not a prime number")
+            print("\n")
+            return
+        elif num == 0:
+            print(num, "is not a prime number")
+            print("\n")
+            return
+        elif num > 1:
+            for i in range(2, num):
+
+                if (num % i) == 0:
+
+
+
+                    flag = True
+
+                    break
+        if flag == True:
+            print(num, "is not a prime number")
+            print("\n")
+        else:
+            print(num, "is a prime number")
+            print("\n")
+#def print_factors is to output the factors of the number if there are any             
+    def print_factors(num):
+        print("The factors of",num,"are:")
+        #for loop checks all interations in the range that are factors 
+        for i in range(1, num + 1):
+            if num % i == 0:
+                factors = [i] #i is equal to all the interations of factors in the number
+                # end="" keeps all factors on the same line in the console
+                print(factors, end="")
+
+    error(num)
+    prime(num)
+    print_factors(num)
+
+    print("\n")
+    again = input("\nRun again? y/n:   ")
+
+    if 'y' in again:
+              continue
+    else:
+              print("\n")
+              print("Good Bye")
+              break
+
+
